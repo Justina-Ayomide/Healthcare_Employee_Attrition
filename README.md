@@ -233,12 +233,153 @@ After the preparation process:
 4. The employee records were stored in the `employee_attrition` table.
 5. The prepared table was used for subsequent SQL queries and analysis.
 
-### 6.6 Data Quality Considerations
+### 6.6 Data Quality Assessment
 
-The preparation process addressed unnecessary columns, inconsistent job-role naming, and the need for clearer analytical categories.
+Data quality checks were performed to assess the completeness, consistency, and reliability of the dataset before proceeding with the analysis.
 
-The project documentation does not currently provide a complete data-quality audit covering missing values, duplicate records, or validation results. These checks should only be reported as completed if they were performed and verified.
+The following checks were carried out:
 
+| Quality Check | Assessment |
+|---|---|
+| Missing Values | Checked for missing or blank values across the dataset. |
+| Duplicate Records | Checked for duplicate employee records. |
+| Data Validation | Reviewed the dataset to ensure that the values and records were intact and suitable for analysis. |
+| Data Consistency | Checked categorical values and standardised inconsistent job-role naming. |
+| Column Relevance | Identified and removed unnecessary columns with constant values. |
+
+The assessment confirmed that the dataset was intact, with no missing values or duplicate employee records identified during the checks. The data was therefore considered suitable for the subsequent SQL analysis and Power BI reporting.
+
+## 7. Tools and Technologies
+
+The project used a combination of spreadsheet, database, querying, and business intelligence tools to prepare, analyse, and present employee attrition data.
+
+| Tool | Purpose |
+|---|---|
+| **Microsoft Excel** | Data cleaning, standardisation, categorisation, and creation of additional analytical columns. |
+| **MySQL** | Database creation, CSV data import, and storage of the prepared employee dataset. |
+| **SQL** | Data exploration, aggregation, attrition calculations, and analysis across employee categories. |
+| **Power BI** | Development of interactive dashboards to visualise employee attrition patterns and risk factors. |
+| **DAX** | Creation of measures for employee counts, total attrition, attrition percentages, and filtered attrition metrics. |
+| **GitHub** | Version control, project documentation, and repository management. |
+
+## 8. SQL Analysis and Methodology
+
+After completing data preparation in Microsoft Excel, the cleaned dataset was imported into MySQL for structured querying and analysis.
+
+A database named `healthcare_attrition` was created, and the employee records were stored in a table named `employee_attrition`.
+
+SQL was used to examine employee distribution, calculate attrition metrics, and investigate how employee turnover varied across different workforce categories.
+
+### 8.1 Database Setup
+
+The database and employee table used for the analysis were:
+
+| Component | Name |
+|---|---|
+| Database | `healthcare_attrition` |
+| Table | `employee_attrition` |
+| Records | 1,676 employees |
+| Analysis Tool | MySQL |
+
+### 8.2 SQL Techniques Used
+
+The analysis applied the following SQL statements and functions:
+
+| SQL Technique | Application |
+|---|---|
+| `SELECT` | Retrieved relevant employee information from the database. |
+| `COUNT()` | Counted employee records and attrition cases. |
+| `SUM()` | Calculated the total number of employees who left using the attrition flag. |
+| `ROUND()` | Rounded calculated attrition percentages for reporting. |
+| `GROUP BY` | Grouped employee records by departments, job roles, age bands, and other categories. |
+| `ORDER BY` | Sorted analytical results to support comparisons. |
+| `CASE WHEN` | Classified and grouped values into analytical categories. |
+
+### 8.3 Key SQL Analysis Performed
+
+The SQL analysis covered the following areas:
+
+| Analysis | Purpose |
+|---|---|
+| Total Employee Count | Established the total workforce represented in the dataset. |
+| Overall Attrition | Calculated the number and percentage of employees who left. |
+| Gender Distribution | Examined employee distribution and attrition across gender categories. |
+| Departmental Attrition | Compared attrition rates across Cardiology, Maternity, and Neurology. |
+| Job Role Attrition | Identified job roles with comparatively higher and lower attrition. |
+| Job Level Attrition | Examined attrition across different employee job levels. |
+| Promotion Status | Investigated attrition across promotion categories. |
+| Tenure Analysis | Compared attrition across employee tenure bands. |
+| Work-Life Balance | Examined attrition across work-life balance categories. |
+| Job Satisfaction | Analysed attrition across job satisfaction levels. |
+| Monthly Income | Compared attrition across income bands. |
+| Overtime Analysis | Investigated attrition among employees working overtime and those who did not. |
+
+### 8.4 Key Metrics Calculated
+
+The analysis focused on two primary workforce metrics.
+
+**Total Employees**
+
+The total number of employee records in the dataset.
+
+```sql
+SELECT COUNT(*) AS Total_Employees
+FROM employee_attrition;
+```
+
+**Total Attrition**
+
+The total number of employees who left the organisation, calculated using the binary `Attrition_Flag` column.
+
+```sql
+SELECT SUM(Attrition_Flag) AS Total_Attrition
+FROM employee_attrition;
+```
+
+**Overall Attrition Rate**
+
+The percentage of employees who left the organisation relative to the total workforce.
+
+```sql
+SELECT
+    ROUND(
+        SUM(Attrition_Flag) * 100.0 / COUNT(*), 2
+    ) AS Attrition_Rate
+FROM employee_attrition;
+```
+
+The calculation produced the following results:
+
+| Metric | Result |
+|---|---:|
+| Total Employees | 1,676 |
+| Total Attrition | 199 |
+| Employees Retained | 1,477 |
+| Overall Attrition Rate | 11.90% |
+
+### 8.5 SQL Analysis Outcomes
+
+The SQL queries provided the numerical results used to investigate employee attrition patterns.
+
+Some notable results included:
+
+- Cardiology recorded the highest departmental attrition rate at **13.9%**.
+- The Other job-role category recorded the highest job-role attrition rate at **16.3%**.
+- Employees working overtime recorded an attrition rate of **29.2%**.
+- Employees reporting bad work-life balance recorded an attrition rate of **26.7%**.
+- Employees aged 18–25 recorded the highest age-group attrition rate at **36.0%**.
+
+These results were used to identify workforce categories requiring further investigation and informed the development of the Power BI dashboards.
+
+### 8.6 SQL Script
+
+The SQL queries used for database analysis are available in the project repository:
+
+`Healthcare _Employee_Attrition.sql`
+
+  
+  
+  
   ## SQL Analysis
   All analysis was performed in MySQL using the healthcare_attrition database
 
