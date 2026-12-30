@@ -466,53 +466,270 @@ CALCULATE(
 
 These measures supported the calculation and presentation of the key workforce metrics across the dashboards.
   
-  
+## 10. Key Findings
+
+The analysis of 1,676 employee records identified several patterns across the organisation's workforce. A total of **199 employees left the organisation, representing an overall attrition rate of 11.9%**.
+
+The key findings are presented below.
+
+### 10.1 Overall Workforce Attrition
+
+| Metric | Result |
+|---|---:|
+| Total Employees | 1,676 |
+| Employees Who Left | 199 |
+| Employees Retained | 1,477 |
+| Overall Attrition Rate | 11.9% |
+
+The organisation recorded an overall attrition rate of 11.9%, with 199 employees leaving out of the total workforce.
+
+### 10.2 Attrition by Department
+
+| Department | Attrition Rate |
+|---|---:|
+| Cardiology | 13.9% |
+| Neurology | 7.7% |
+
+Cardiology recorded the highest departmental attrition rate at 13.9%, while Neurology recorded the lowest at 7.7%.
+
+### 10.3 Attrition by Age Group
+
+| Age Group | Attrition Rate |
+|---|---:|
+| 18–25 | 36.0% |
+
+Employees aged 18–25 recorded the highest attrition rate among the age groups analysed, at 36.0%. This highlights early-career employees as a group requiring further investigation.
+
+### 10.4 Attrition by Gender
+
+| Gender | Attrition Rate |
+|---|---:|
+| Female | 12.7% |
+| Male | 11.3% |
+
+Female employees recorded a slightly higher attrition rate than male employees.
+
+### 10.5 Attrition by Job Role
+
+| Job Role | Attrition Rate |
+|---|---:|
+| Other | 16.3% |
+| Administrative | 0.8% |
+| Nurse | 13.0% |
+
+The Other job-role category recorded the highest attrition rate at 16.3%, followed by Nurse at 13.0%. Administrative employees recorded the lowest rate at 0.8%.
+
+### 10.6 Attrition by Job Level
+
+| Job Level | Attrition Rate |
+|---|---:|
+| Low | 14.3% |
+| High | 2.5% |
+
+Employees in the low job-level category recorded a higher attrition rate than those in the high job-level category.
+
+### 10.7 Attrition by Workplace Conditions
+
+| Workplace Factor | Category | Attrition Rate |
+|---|---|---:|
+| Overtime | Yes | 29.2% |
+| Work-Life Balance | Bad | 26.7% |
+| Job Satisfaction | Low | 15.8% |
+
+Employees working overtime recorded an attrition rate of 29.2%, while employees with bad work-life balance recorded 26.7%.
+
+Employees with low job satisfaction recorded an attrition rate of 15.8%.
+
+### 10.8 Attrition by Career Progression and Tenure
+
+| Factor | Category | Attrition Rate |
+|---|---|---:|
+| Years in Current Role | 0–2 years | 19.3% |
+| Tenure | 0–2 years | 17.9% |
+| Promotion Status | Recently Promoted | 13.6% |
+
+Employees in the early stage of their current roles recorded an attrition rate of 19.3%, while employees with 0–2 years of organisational tenure recorded 17.9%.
+
+Recently promoted employees recorded an attrition rate of 13.6%.
+
+### 10.9 Attrition by Monthly Income
+
+| Income Category | Attrition Rate |
+|---|---:|
+| Low | 14.7% |
+| High | 2.4% |
+
+Employees in the low monthly income category recorded a higher attrition rate than employees in the high-income category.
+
+### 10.10 Summary of Key Observations
+
+The findings highlight several employee groups and workplace conditions with comparatively higher attrition rates:
+
+- Younger employees aged 18–25.
+- Employees in the Other job-role category.
+- Employees in Cardiology.
+- Employees working overtime.
+- Employees reporting bad work-life balance.
+- Employees with low job satisfaction.
+- Employees in their early career or current-role stages.
+- Employees in the low monthly income category.
+
+These observations provide areas for further investigation
+
+## 11. Recommendations
+
+Based on the employee attrition patterns identified in the analysis, the following recommendations are proposed to support workforce stability and improve employee retention.
+
+### 11.1 Review Overtime and Workload Distribution
+
+Employees working overtime recorded an attrition rate of **29.2%**, indicating a need to investigate workload distribution and working-hour patterns.
+
+**Recommendations:**
+- Review staffing levels and workload distribution across departments.
+- Monitor overtime frequency and identify employees consistently working beyond scheduled hours.
+- Introduce more balanced shift scheduling.
+- Investigate overtime patterns, particularly in departments with higher attrition.
+
+### 11.2 Improve Work-Life Balance
+
+Employees reporting bad work-life balance recorded an attrition rate of **26.7%**.
+
+**Recommendations:**
+- Introduce flexible scheduling where operationally possible.
+- Review workload expectations and shift arrangements.
+- Strengthen employee support initiatives.
+- Regularly collect feedback on work-life balance and workplace challenges.
+
+### 11.3 Strengthen Early-Career Employee Retention
+
+Employees with 0–2 years of organisational tenure recorded an attrition rate of **17.9%**, while employees with 0–2 years in their current roles recorded **19.3%**.
+
+**Recommendations:**
+- Improve employee onboarding and orientation programmes.
+- Introduce mentorship and support programmes for new employees.
+- Conduct regular check-ins during the first year of employment.
+- Provide clearer career development and progression opportunities.
+
+### 11.4 Review Compensation and Benefits
+
+Employees in the low monthly income category recorded an attrition rate of **14.7%**, compared with **2.4%** among employees in the high-income category.
+
+**Recommendations:**
+- Review compensation structures across job roles and levels.
+- Assess whether employee compensation aligns with responsibilities and workload.
+- Evaluate the competitiveness of existing benefits.
+- Investigate whether compensation concerns are contributing to employee dissatisfaction.
+
+### 11.5 Investigate Attrition in the Other Job-Role Category
+
+The Other job-role category recorded the highest job-role attrition rate at **16.3%**.
+
+**Recommendations:**
+- Examine the specific positions included in the Other category.
+- Investigate workload, compensation, job satisfaction, and career development opportunities.
+- Conduct employee feedback sessions to understand possible retention challenges.
+
+### 11.6 Prioritise Departmental Retention Monitoring
+
+Cardiology recorded the highest departmental attrition rate at **13.9%**.
+
+**Recommendations:**
+- Investigate staffing and workload conditions within Cardiology.
+- Review overtime patterns and employee satisfaction.
+- Monitor departmental attrition regularly.
+- Compare retention patterns across departments to identify differences requiring attention.
+
+### 11.7 Support Employees After Promotion
+
+Recently promoted employees recorded an attrition rate of **13.6%**.
+
+**Recommendations:**
+- Provide support and guidance when employees transition into new roles.
+- Ensure newly promoted employees receive adequate training.
+- Review role expectations and workload changes following promotion.
+- Establish feedback channels to identify challenges during role transitions.
+
+### 11.8 Establish Continuous Workforce Monitoring
+
+The analysis highlights the importance of monitoring employee attrition beyond a single reporting period.
+
+**Recommendations:**
+- Track overall attrition rates regularly.
+- Monitor attrition by department, job role, age group, and tenure.
+- Review overtime, work-life balance, and job satisfaction trends.
+- Use workforce dashboards to support regular management reviews and retention planning.
+
+**Overall Recommendation:** Healthcare management should prioritise investigating the employee groups and workplace conditions associated with higher attrition rates. Retention strategies should be guided by further investigation and continuous workforce monitoring rather than assuming that any single factor directly causes employees to leave.
+
+## 12. Project Limitations
+
+Although the project provides useful insights into employee attrition patterns within the healthcare organisation, certain limitations should be considered when interpreting the results.
+
+### 12.1 Dataset Scope
+
+The analysis is based on a dataset containing 1,676 employee records. The findings represent the workforce information available in this dataset and may not reflect employee attrition patterns across all healthcare organisations.
+
+### 12.2 Limited Contextual Information
+
+The dataset contains employee demographics, job information, compensation, satisfaction, and workplace-related variables. However, it does not provide detailed qualitative information explaining why individual employees decided to leave.
+
+### 12.3 Historical Data
+
+The analysis reflects the information contained in the available dataset. It does not establish current workforce conditions or predict future employee attrition.
+
+## 13. Conclusion
+
+The Healthcare Employee Attrition Analysis project examined workforce turnover patterns within a healthcare organisation using a dataset of **1,676 employees across three departments: Cardiology, Maternity, and Neurology**.
+
+The project followed an end-to-end data analytics workflow, involving data preparation in Microsoft Excel, database management and querying in MySQL, and interactive dashboard development in Power BI.
+
+The analysis identified **199 employee departures, representing an overall attrition rate of 11.9%**. Further investigation revealed differences in attrition across employee demographics, departments, job roles, compensation categories, workplace conditions, and career progression groups.
+
+Some notable findings included higher attrition rates among employees aged 18–25 (36.0%), employees working overtime (29.2%), employees reporting bad work-life balance (26.7%), and employees in the Other job-role category (16.3%).
+
+These findings demonstrate how data analytics can help organisations move beyond overall workforce statistics to identify specific employee groups and workplace conditions that deserve further investigation.
+
+The project also strengthened practical experience in data cleaning, database management, SQL querying, KPI calculations, DAX measures, and Power BI dashboard development.
+
+Ultimately, the analysis provides a structured view of employee attrition patterns and demonstrates the value of data-driven insights in supporting workforce monitoring, employee retention planning, and informed management decisions within healthcare organisations.
+
+## 14. Project Structure and Repository Navigation
+
+The GitHub repository contains the project documentation, SQL analysis script, analytical report, and Power BI dashboard previews.
+
+### Repository Structure
+
+```text
+Healthcare_Employee_Attrition/
+│
+├── README.md
+│
+├── Healthcare _Employee_Attrition.sql
+│
+├── Healthcare Employee Attrition.pdf
+│
+├── healthcare_attrition_dashboard.png.PNG
+│
+└── healthcare_attrition_risk_factors.png.PNG
+```
+
+### File Descriptions
+
+| File | Description |
+|---|---|
+| `README.md` | Provides the project overview, business problem, objectives, methodology, findings, and recommendations. |
+| `Healthcare _Employee_Attrition.sql` | Contains the SQL queries used to analyse employee attrition patterns. |
+| `Healthcare Employee Attrition.pdf` | Contains the project's analytical report. |
+| `healthcare_attrition_dashboard.png.PNG` | Preview image of the Employee Attrition Analysis Dashboard. |
+| `healthcare_attrition_risk_factors.png.PNG` | Preview image of the Healthcare Attrition Risk Factors Dashboard. |
+
+### Accessing the Project
+
+To explore the project:
+
+1. Open the SQL file to review the queries and analytical approach.
+2. Open the PDF report to examine the documented analysis.
+3. View the dashboard images to explore the visual presentation of the findings.
+4. Read the README for an overview of the complete project workflow.
 
 
-
-## Risk Factors
-### Risk Factor	                   :   Attrition Rate
-5. Overtime (Yes)	                 :    29.2%
-6. Bad Work-Life Balance	         :    26.7%
-7. Early Stage in Role (0–2 yrs)	 :    19.3%
-8. Early Career Tenure (0–2 yrs)   :    17.9%
-9. Low Job Satisfaction	           :    15.8%
-10. Low Income Band	               :    14.7%
-11. Cardiology Department	         :    13.9%
-12. Recently Promoted	             :    13.6%
-13. Nurse Role	                   :    13.0%
-
-## Dashboard Preview
-#### Page 1 — Employee Attrition Analysis Dashboard
-![Employee Attrition Analysis Dashboard](healthcare_attrition_dashboard.png.PNG)
-
-#### Page 2 — Healthcare Attrition Risk Factors Dashboard
-![Healthcare Attrition Risk Factors Dashboard](healthcare_attrition_risk_factors.png.PNG)
-
-## DAX Measures
-1. Total Employees = COUNTROWS('healthcare_attrition employee_attrition')
-
-2. Total Attrition = SUM('healthcare_attrition employee_attrition'[Attrition_Flag])
-
-3. Total Attrition % = DIVIDE([Total Attrition], [Total Employees])
-
-4. Overtime Attrition % = CALCULATE('healthcare_attrition employee_attrition'[Total Attrition %],'healthcare_attrition employee_attrition'[Over_Time]="Yes")
-
-5. Bad WLB Attrition % = CALCULATE('healthcare_attrition employee_attrition'[Total Attrition %],'healthcare_attrition employee_attrition'[Work_Life_Balance_Label]="Bad")
-
-## Recommendations
-1. Address Overtime Urgently — With a 29.2% attrition rate among overtime workers (nearly 6x the non-overtime rate), management must review staffing levels, redistribute workload, and enforce reasonable working hours especially in Cardiology and Maternity departments.
-
-2. Improve Work-Life Balance Programmes — Employees reporting bad work-life balance leave at 26.7%. Flexible scheduling, mental health support, and workload management initiatives should be prioritized.
-
-3. Strengthen Early Career Retention — Staff in their first 2 years account for the majority of attrition (17.9% tenure rate, 19.3% role rate). Structured onboarding, mentorship programmes, and 90-day check-ins can significantly reduce early exits.
-4. Review Compensation for Low-Income Employees — Low-income staff leave at 14.7% vs 2.4% for high-income employees — a 6x gap. A compensation review targeting entry-level and low-band roles is critical for retention.=
-
-5. Investigate the "Other" Job Role Category — At 16.3% attrition, this category requires role-specific breakdown to identify which positions are driving turnover and what targeted interventions are needed.
-
-6. Focus Retention Efforts on Cardiology — With the highest departmental attrition at 13.9%, Cardiology needs department-specific retention strategies including workload review, staff engagement surveys, and career development pathways.
-
-7. Support Newly Promoted Employees — Recently promoted staff show a surprisingly high attrition rate of 13.6%, suggesting they may face increased pressure without adequate support. Transition support and leadership coaching for new promotees is recommended.
-
-## Author
-Adesoji Justina Ayomide | Data Analyst | Healthcare Analytics | SQL |Power BI| Excel|  Nigeria 
