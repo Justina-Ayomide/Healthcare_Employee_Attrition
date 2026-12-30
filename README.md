@@ -1,66 +1,243 @@
-## Executive Summary
-Analysis of 1,676 healthcare employees revealed an overall attrition rate of 11.9%. Cardiology experienced the highest turnover, while overtime, poor work-life balance, low income, and early career tenure emerged as the strongest predictors of attrition. The findings support targeted retention strategies that could reduce turnover and improve workforce stability
+## Table of Contents
 
-## Project Overview
-Using a dataset of 1,676 employees, this project analyzes workforce attrition across departments, job roles, and employee demographics to identify retention risks and provide actionable recommendations for hospital management
-The project covers the full data analytics pipeline from data cleaning in Excel, structured querying in MySQL, to an interactive two-page Power BI dashboard.
+1. [Project Overview](#1-project-overview)
+2. [Business Problem](#2-business-problem)
+3. [Project Objectives](#3-project-objectives)
+4. [Analytical Questions](#4-analytical-questions)
+5. [Dataset Overview](#5-dataset-overview)
+6. [Data Preparation and Quality Assessment](#6-data-preparation-and-quality-assessment)
+7. [Tools and Technologies](#7-tools-and-technologies)
+8. [SQL Analysis and Methodology](#8-sql-analysis-and-methodology)
+9. [Power BI Dashboard](#9-power-bi-dashboard)
+10. [Key Findings](#10-key-findings)
+11. [Recommendations](#11-recommendations)
+12. [Project Limitations](#12-project-limitations)
+13. [Conclusion](#13-conclusion)
+14. [Project Structure and Repository Navigation](#14-project-structure-and-repository-navigation)
 
-## Problem Statement
-Employee attrition in healthcare settings poses significant challenges to patient care quality, operational efficiency, and organizational costs. High staff turnover disrupts care continuity, increases recruitment and training expenses, and places additional pressure on retained employees.
-This project seeks to understand the scale and patterns of employee attrition within a healthcare organization by examining workforce demographics, departmental trends, job satisfaction levels, compensation, overtime demands, and career progression factors.
-The goal is to provide actionable insights that enable HR teams and healthcare management to identify high-risk employee segments and implement targeted retention strategies.
+## 1. Project Overview
 
-## Business Questions
-What is the overall attrition rate across the organization?
-Which department has the highest attrition rate?
-How does attrition differ between male and female employees?
-Which age group is most likely to leave the organization?
-Which job role experiences the highest attrition?
-How does job level influence attrition?
-What is the relationship between promotion status and attrition?
-How does tenure affect the likelihood of an employee leaving?
-Does work-life balance impact attrition rates?
-How does job satisfaction influence attrition?
-Do employees who work overtime leave more frequently?
-How does monthly income level affect attrition?
-Which combination of factors presents the highest attrition risk?
+The **Healthcare Employee Attrition Analysis** project examines employee turnover patterns within a healthcare organisation using a dataset of **1,676 employees across three departments: Cardiology, Maternity, and Neurology**.
 
-## Tools Used
-1. Microsoft Excel   : Data cleaning, exploratory review
-2. MySQL             : Structured data analysis and querying
-3. Power BI          : Interactive dashboard development and visualization
-4. DAX               : Custom KPI measures and calculated metrics
-5. GitHub            : Project documentation and portfolio publishing
+The analysis explores employee demographics, departmental distribution, job roles, job levels, compensation, overtime, work-life balance, job satisfaction, and career progression to identify workforce characteristics associated with employee attrition.
 
-## Dataset Information 
-1. Source            : IBM Watson Healthcare Modified Dataset
-2. Total Records     : 1,676 employees
-3. Departments       : Cardiology, Maternity, Neurology
-4. Job Roles         : Administrative, Nurse, Therapist, Other
-5. Total Columns     : 39 
+The project follows an end-to-end data analytics workflow, beginning with data preparation in Microsoft Excel, followed by database management and SQL analysis in MySQL, and the development of interactive dashboards in Power BI.
 
-## Data Preparation
-Data cleaning was performed in Microsoft Excel before importing into MySQL.
-### Steps taken:
-1. Removed junk columns with constant values: Over_18, Employee_Count, Standard_Hours
-2. Standardized job role values: merged Admin → Administrative using Find & Replace
-3. Added Education_Level label column mapping numeric values (1–5) to: Below College, College, Bachelor, Master, Doctor
-4. Added Attrition_Flag binary column: Yes = 1, No = 0
-5. Added Age_Band grouping : 18–25, 26–35, 36–45, 46–55, 55+
-6. Added Monthly_Income_Band : Low, Mid, High
-7. Added Work_Life_Balance_Label : Bad, Good, Better, Best
-8. Added Promotion_Status based on years since last promotion:
-- ≤ 2 years → Recently Promoted
-- ≤ 5 years → Promotion In Progress
-- ≤ 10 years → Promotion Due
-- >10+ years → Promotion Overdue
-9. Added Tenure_Band based on total years at company:
-- 0–2 years → Early Career Staffs
-- 3–5 years → Developing Professionals
-- 6–10 years → Experienced Professionals
-- 11–20 years → Senior Professionals
-- 20+ years → Long Service Professionals
-10. Exported cleaned dataset as CSV and imported into MySQL database healthcare_attrition
+The dataset recorded **199 employee departures out of 1,676 employees, representing an overall attrition rate of 11.9%**. This analysis investigates how attrition is distributed across different employee groups and highlights areas that may require further attention from healthcare workforce management.
+
+### Project Details
+
+| Attribute | Description |
+|---|---|
+| Project Name | Healthcare Employee Attrition Analysis |
+| Industry | Healthcare |
+| Project Category | Workforce Analytics |
+| Data Source | IBM Watson Healthcare Modified Dataset |
+| Dataset Size | 1,676 Employees |
+| Number of Columns | 39 |
+| Departments | Cardiology, Maternity, Neurology |
+| Tools | Microsoft Excel, MySQL, SQL, Power BI, DAX |
+| Overall Attrition | 199 Employees (11.9%) |
+| Primary Focus | Employee Attrition and Retention Patterns |
+| Final Deliverables | SQL Analysis, Analytical Report, Power BI Dashboards |
+
+## 2. Business Problem
+
+Employee attrition is an important workforce management challenge in healthcare organisations. Frequent employee departures can create staffing gaps, increase recruitment and onboarding demands, disrupt departmental operations, and place additional pressure on existing employees.
+
+In a healthcare environment, maintaining a stable workforce is particularly important because departments depend on employees with different professional skills and responsibilities to support daily operations.
+
+The dataset used in this project contains **1,676 employee records, of which 199 employees left the organisation, resulting in an overall attrition rate of 11.9%**.
+
+However, the overall attrition rate alone does not explain which employee groups recorded higher turnover or what workplace characteristics were associated with employee departures.
+
+Without examining factors such as department, job role, job level, overtime, work-life balance, job satisfaction, compensation, and career progression, management may find it difficult to identify areas where employee retention requires attention.
+
+This project therefore uses data analysis to investigate employee attrition patterns, compare turnover across workforce categories, and highlight potential retention concerns that can support more informed workforce management decisions.
+
+## 3. Project Objectives
+
+The primary objective of this project is to analyse employee attrition patterns within a healthcare organisation and identify workforce characteristics associated with employee turnover.
+
+The specific objectives are to:
+
+1. **Measure Overall Attrition:** Calculate the total number and percentage of employees who left the organisation.
+
+2. **Analyse Departmental Attrition:** Compare employee attrition across Cardiology, Maternity, and Neurology to identify departments with higher turnover rates.
+
+3. **Examine Employee Demographics:** Investigate attrition patterns across age groups and gender categories.
+
+4. **Evaluate Job-Related Factors:** Analyse attrition across job roles and job levels.
+
+5. **Assess Workplace Conditions:** Examine the relationship between employee attrition, overtime, work-life balance, and job satisfaction.
+
+6. **Investigate Compensation and Career Progression:** Compare attrition across monthly income bands, tenure groups, and promotion status.
+
+7. **Develop an Interactive Dashboard:** Present key performance indicators and analytical findings through Power BI visualisations.
+
+8. **Provide Data-Driven Recommendations:** Highlight workforce areas that may benefit from targeted employee retention strategies.
+
+## 4. Analytical Questions
+
+The analysis was guided by the following questions:
+
+1. What is the total number of employees in the organisation?
+2. How many employees left the organisation, and what is the overall attrition rate?
+3. Which department recorded the highest employee attrition rate?
+4. How does attrition vary across employee age groups and gender?
+5. Which job roles recorded the highest and lowest attrition rates?
+6. How does employee attrition differ across job levels?
+7. What is the attrition rate across different promotion status categories?
+8. How does employee tenure relate to attrition patterns?
+9. Is employee attrition higher among employees working overtime?
+10. How does work-life balance relate to employee attrition?
+11. How does job satisfaction vary among employees who left the organisation?
+12. How does attrition differ across monthly income bands?
+13. Which employee groups recorded comparatively higher attrition rates and may require further investigation?
+
+## 5. Dataset Overview
+
+The project uses the **IBM Watson Healthcare Modified Dataset**, which contains employee information from a healthcare organisation. The dataset was used to investigate workforce characteristics and identify patterns associated with employee attrition.
+
+### Dataset Summary
+
+| Attribute | Description |
+|---|---|
+| Dataset Name | IBM Watson Healthcare Modified Dataset |
+| Total Records | 1,676 Employees |
+| Total Columns | 39 |
+| Unit of Analysis | Individual Employee |
+| Target Variable | Attrition |
+| Departments | Cardiology, Maternity, Neurology |
+| Job Roles | Administrative, Nurse, Therapist, Other |
+
+### Data Categories
+
+The dataset contains employee information covering the following areas:
+
+| Category | Variables Examined |
+|---|---|
+| Employee Demographics | Age, Gender, Education Level |
+| Department and Job Information | Department, Job Role, Job Level |
+| Compensation | Monthly Income |
+| Work Environment | Overtime, Work-Life Balance |
+| Employee Experience | Job Satisfaction |
+| Career Progression | Years Since Last Promotion, Years in Current Role |
+| Employment History | Years at Company, Tenure |
+| Attrition | Employee Attrition Status |
+
+### Target Variable
+
+The primary outcome variable for this analysis is **Attrition**, which indicates whether an employee left the organisation.
+
+- **Yes:** Employee left the organisation.
+- **No:** Employee remained with the organisation.
+
+The dataset contains **199 employees recorded as having left the organisation**, out of 1,676 employee records.
+
+The dataset served as the foundation for the data preparation, SQL analysis, and Power BI dashboard development.
+
+## 6. Data Preparation and Quality Assessment
+
+Before conducting the analysis, the original dataset was reviewed and prepared in Microsoft Excel to improve consistency, usability, and suitability for analysis.
+
+The data preparation process involved removing unnecessary columns, standardising categorical values, creating additional analytical fields, and preparing the cleaned dataset for import into MySQL.
+
+### 6.1 Removal of Unnecessary Columns
+
+Three columns with constant values and no analytical contribution were removed:
+
+- `Over_18`
+- `Employee_Count`
+- `Standard_Hours`
+
+These columns were excluded to reduce unnecessary fields in the working dataset.
+
+### 6.2 Standardisation of Job Roles
+
+The `Job_Role` column contained inconsistent naming for the administrative category.
+
+The value `Admin` was standardised to `Administrative` using Excel Find and Replace.
+
+### 6.3 Creation of Additional Analytical Columns
+
+New columns were created to support more detailed analysis and improve the grouping of employee information.
+
+| New Column | Preparation Method | Purpose |
+|---|---|---|
+| `Education_Level` | Mapped education codes 1–5 to descriptive categories | To make education categories easier to interpret |
+| `Attrition_Flag` | Converted Yes to 1 and No to 0 | To support numerical attrition calculations |
+| `Age_Band` | Grouped employee ages into age ranges | To compare attrition across age groups |
+| `Monthly_Income_Band` | Grouped monthly income into Low, Mid, and High | To examine attrition across income categories |
+| `Work_Life_Balance_Label` | Converted numerical ratings into descriptive labels | To make work-life balance results easier to interpret |
+| `Promotion_Status` | Categorised employees using years since last promotion | To examine attrition across promotion categories |
+| `Tenure_Band` | Grouped employees according to years at the organisation | To compare attrition across employee tenure groups |
+
+### 6.4 Categorisation of Analytical Fields
+
+The following categories were used during data preparation:
+
+**Education Level**
+
+| Code | Category |
+|---|---|
+| 1 | Below College |
+| 2 | College |
+| 3 | Bachelor |
+| 4 | Master |
+| 5 | Doctor |
+
+**Age Band**
+
+- 18–25
+- 26–35
+- 36–45
+- 46–55
+- 55+
+
+**Monthly Income Band**
+
+- Low
+- Mid
+- High
+
+**Work-Life Balance Labels**
+
+- Bad
+- Good
+- Better
+- Best
+
+**Promotion Status**
+
+- Recently Promoted
+- Promotion In Progress
+- Promotion Due
+- Promotion Overdue
+
+**Tenure Band**
+
+- 0–2 years: Early Career Staffs
+- 3–5 years: Developing Professionals
+- 6–10 years: Experienced Professionals
+- 11–20 years: Senior Professionals
+- 20+ years: Long Service Professionals
+
+### 6.5 Data Export and Database Preparation
+
+After the preparation process:
+
+1. The cleaned dataset was exported from Excel in CSV format.
+2. MySQL was used to create the `healthcare_attrition` database.
+3. The cleaned CSV file was imported into MySQL.
+4. The employee records were stored in the `employee_attrition` table.
+5. The prepared table was used for subsequent SQL queries and analysis.
+
+### 6.6 Data Quality Considerations
+
+The preparation process addressed unnecessary columns, inconsistent job-role naming, and the need for clearer analytical categories.
+
+The project documentation does not currently provide a complete data-quality audit covering missing values, duplicate records, or validation results. These checks should only be reported as completed if they were performed and verified.
 
   ## SQL Analysis
   All analysis was performed in MySQL using the healthcare_attrition database
