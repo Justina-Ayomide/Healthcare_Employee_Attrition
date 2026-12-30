@@ -371,194 +371,104 @@ Some notable results included:
 
 These results were used to identify workforce categories requiring further investigation and informed the development of the Power BI dashboards.
 
-### 8.6 SQL Script
+## 9. Power BI Dashboard
 
-The SQL queries used for database analysis are available in the project repository:
+Microsoft Power BI was used to transform the analytical results into interactive dashboards, providing a visual overview of employee attrition patterns across the healthcare organisation.
 
-`Healthcare _Employee_Attrition.sql`
+The dashboard presents key workforce metrics and allows users to examine attrition across different employee categories, including departments, job roles, demographics, compensation, overtime, work-life balance, and career progression.
 
+### 9.1 Dashboard 1: Employee Attrition Analysis
+
+This dashboard provides an overview of the organisation's workforce and overall employee attrition.
+
+**Key Performance Indicators (KPIs):**
+
+- Total Employees: 1,676
+- Total Attrition: 199
+- Employees Retained: 1,477
+- Overall Attrition Rate: 11.9%
+
+**Areas Covered:**
+
+- Employee distribution across departments.
+- Attrition by department.
+- Attrition by gender.
+- Attrition by age group.
+- Attrition by job role.
+- Attrition by job level.
+
+**Dashboard Preview**
+
+![Employee Attrition Analysis Dashboard](healthcare_attrition_dashboard.png.PNG)
+
+### 9.2 Dashboard 2: Healthcare Attrition Risk Factors
+
+The second dashboard focuses on workplace and career-related characteristics associated with employee attrition.
+
+**Areas Covered:**
+
+- Attrition among employees working overtime.
+- Attrition across work-life balance categories.
+- Attrition by job satisfaction.
+- Attrition across monthly income bands.
+- Attrition by tenure.
+- Attrition by promotion status.
+- Attrition across different job roles.
+
+**Dashboard Preview**
+
+![Healthcare Attrition Risk Factors Dashboard](healthcare_attrition_risk_factors.png.PNG)
+
+### 9.3 DAX Measures
+
+DAX was used to create measures for calculating workforce KPIs and supporting the dashboard visuals.
+
+**Total Employees**
+
+```dax
+Total Employees =
+COUNTROWS('healthcare_attrition employee_attrition')
+```
+
+**Total Attrition**
+
+```dax
+Total Attrition =
+SUM('healthcare_attrition employee_attrition'[Attrition_Flag])
+```
+
+**Total Attrition Percentage**
+
+```dax
+Total Attrition % =
+DIVIDE([Total Attrition], [Total Employees])
+```
+
+**Overtime Attrition Percentage**
+
+```dax
+Overtime Attrition % =
+CALCULATE(
+    [Total Attrition %],
+    'healthcare_attrition employee_attrition'[Over_Time] = "Yes"
+)
+```
+
+**Bad Work-Life Balance Attrition Percentage**
+
+```dax
+Bad WLB Attrition % =
+CALCULATE(
+    [Total Attrition %],
+    'healthcare_attrition employee_attrition'[Work_Life_Balance_Label] = "Bad"
+)
+```
+
+These measures supported the calculation and presentation of the key workforce metrics across the dashboards.
   
   
-  
-  ## SQL Analysis
-  All analysis was performed in MySQL using the healthcare_attrition database
 
-### -- Create Database
-CREATE DATABASE healthcare_attrition;
-USE healthcare_attrition;
 
-### -- Create Table
-CREATE TABLE employee_attrition (
-    Employee_ID INT,
-    Age INT,
-    Age_Band VARCHAR(10),
-    Attrition VARCHAR(5),
-    Attrition_Flag INT,
-    Business_Travel VARCHAR(30),
-    Daily_Rate INT,
-    Department VARCHAR(20),
-    Distance_From_Home INT,
-    Education INT,
-    Education_Level VARCHAR(20),
-    Education_Field VARCHAR(30),
-    Environment_Satisfaction INT,
-    Gender VARCHAR(10),
-    Hourly_Rate INT,
-    Job_Involvement INT,
-    Job_Level VARCHAR(10),
-    Job_Role VARCHAR(20),
-    Job_Satisfaction INT,
-    Marital_Status VARCHAR(15),
-    Monthly_Income INT,
-    Monthly_Income_Band VARCHAR(15),
-    Monthly_Rate INT,
-    Num_Companies_Worked INT,
-    Over_Time VARCHAR(5),
-    Percent_Salary_Hike INT,
-    Performance_Rating INT,
-    Relationship_Satisfaction INT,
-    Shift INT,
-    Total_Working_Years INT,
-    Training_Times_Last_Year INT,
-    Work_Life_Balance INT,
-    Work_Life_Balance_Label VARCHAR(10),
-    Years_At_Company INT,
-    Tenure_Band VARCHAR(30),
-    Years_In_Current_Role INT,
-    Years_Since_Last_Promotion INT,
-    Promotion_Status VARCHAR(25),
-    Years_With_Current_Manager INT
-);
-
-### -- Total Employees
-SELECT COUNT(*) AS Total_Employee
-FROM employee_attrition;
-
-### --  Overall Attrition Rate
-SELECT 
-    COUNT(*) AS Total_Employees,
-    SUM(Attrition_Flag) AS Total_Attrition,
-    ROUND(SUM(Attrition_Flag) * 100 / COUNT(*), 1) AS Attrition_Rate
-FROM employee_attrition;
-
-### -- Gender Distribution
-SELECT 
-    Gender,
-    COUNT(*) AS Total_Employees,
-    SUM(Attrition_Flag) AS Total_Attrition,
-    ROUND(SUM(Attrition_Flag) * 100 / COUNT(*), 1) AS Attrition_Rate
-FROM employee_attrition
-GROUP BY Gender
-ORDER BY Attrition_Rate DESC;
-
-### -- Attrition by Department
-SELECT 
-    Department,
-    COUNT(*) AS Total_Employees,
-    SUM(Attrition_Flag) AS Total_Attrition,
-    ROUND(SUM(Attrition_Flag) * 100 / COUNT(*), 1) AS Attrition_Rate
-FROM employee_attrition
-GROUP BY Department
-ORDER BY Attrition_Rate DESC;
-
-### -- Attrition by Job Role
-SELECT 
-    Job_Role,
-    COUNT(*) AS Total_Employees,
-    SUM(Attrition_Flag) AS Total_Attrition,
-    ROUND(SUM(Attrition_Flag) * 100 / COUNT(*), 1) AS Attrition_Rate
-FROM employee_attrition
-GROUP BY Job_Role
-ORDER BY Attrition_Rate DESC;
-
-### -- Attrition by Job Level
-SELECT 
-    Job_Level,
-    COUNT(*) AS Total_Employees,
-    SUM(Attrition_Flag) AS Total_Attrition,
-    ROUND(SUM(Attrition_Flag) * 100 / COUNT(*), 1) AS Attrition_Rate
-FROM employee_attrition
-GROUP BY Job_Level
-ORDER BY Attrition_Rate DESC;
-
-###  -- Attrition by Promotion Status
-SELECT 
-    Promotion_Status,
-    COUNT(*) AS Total_Employees,
-    SUM(Attrition_Flag) AS Total_Attrition,
-    ROUND(SUM(Attrition_Flag) * 100.0 / COUNT(*), 1) AS Attrition_Rate
-FROM employee_attrition
-GROUP BY Promotion_Status
-ORDER BY Attrition_Rate DESC;
-
-### -- Attrition by Tenure Band
-SELECT 
-    Tenure_Band,
-    COUNT(*) AS Total_Employees,
-    SUM(Attrition_Flag) AS Total_Attrition,
-    ROUND(SUM(Attrition_Flag) * 100.0 / COUNT(*), 1) AS Attrition_Rate
-FROM employee_attrition
-GROUP BY Tenure_Band
-ORDER BY Attrition_Rate DESC;
-
-### -- Work Life Balance
-SELECT 
-    Work_Life_Balance_Label,
-    COUNT(*) AS Total_Employees,
-    SUM(Attrition_Flag) AS Total_Attrition,
-    ROUND(SUM(Attrition_Flag) * 100 / COUNT(*), 1) AS Attrition_Rate
-FROM employee_attrition
-GROUP BY Work_Life_Balance_Label
-ORDER BY Attrition_Rate DESC;
-
-### -- Job Satisfaction
-SELECT 
-    CASE 
-        WHEN Job_Satisfaction = 1 THEN 'Low'
-        WHEN Job_Satisfaction = 2 THEN 'Medium'
-        WHEN Job_Satisfaction = 3 THEN 'High'
-        ELSE 'Very High'
-    END AS Job_Satisfaction_Label,
-    COUNT(*) AS Total_Employees,
-    SUM(Attrition_Flag) AS Total_Attrition,
-    ROUND(SUM(Attrition_Flag) * 100 / COUNT(*), 1) AS Attrition_Rate
-FROM employee_attrition
-GROUP BY Job_Satisfaction_Label
-ORDER BY Attrition_Rate DESC;
-
-### -- Monthly Income
-SELECT 
-    Monthly_Income_Band,
-    COUNT(*) AS Total_Employees,
-    SUM(Attrition_Flag) AS Total_Attrition,
-    ROUND(SUM(Attrition_Flag) * 100 / COUNT(*), 1) AS Attrition_Rate
-FROM employee_attrition
-GROUP BY Monthly_Income_Band
-ORDER BY Attrition_Rate DESC; 
-
-### -- Overtime
-SELECT 
-    Over_Time,
-    COUNT(*) AS Total_Employees,
-    SUM(Attrition_Flag) AS Total_Attrition,
-    ROUND(SUM(Attrition_Flag) * 100 / COUNT(*), 1) AS Attrition_Rate
-FROM employee_attrition
-GROUP BY Over_Time
-ORDER BY Attrition_Rate DESC;
-
-## Key Findings
-1. Overall
-- Total employees: 1,676
-- Employees who left: 199 (11.9%)
-2. Department
-- Cardiology has the highest attrition at 13.9%
-- Neurology has the lowest at 7.7%
-3. Demographics
-- Employees aged 18–25 have the highest attrition at 36.0%
-- Female employees leave at a slightly higher rate (12.7%) than males (11.3%)
-4. Job Role & Level
-- Other job role has the highest attrition at 16.3%; Administrative the lowest at 0.8%
-- Low-level employees leave at 14.3% vs 2.5% for High-level employees
 
 ## Risk Factors
 ### Risk Factor	                   :   Attrition Rate
